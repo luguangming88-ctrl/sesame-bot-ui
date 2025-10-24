@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问卷结果</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="survey-container">
+        <h1>问卷结果</h1>
+        <div id="results-container">
+            <!-- Results will be displayed here -->
+        </div>
+        <a href="index.html">返回问卷</a>
+    </div>
+    <script>
+        const resultsContainer = document.getElementById('results-container');
+        const surveyAnswers = JSON.parse(localStorage.getItem('surveyAnswers'));
+
+        if (surveyAnswers) {
+            resultsContainer.innerHTML = '<ul>' +
+                Object.entries(surveyAnswers).map(([questionId, answer]) => {
+                    return `<li><strong>问题 ${questionId}:</strong> ${answer}</li>`;
+                }).join('') + '</ul>';
+        } else {
+            resultsContainer.innerHTML = '<p>尚未提交任何问卷。</p>';
+        }
+    </script>
+</body>
+</html>

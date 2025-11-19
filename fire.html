@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>火焰动画生成器</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 0; background:#111; color:#eee; }
+    header { padding: 12px 16px; background:#1a1a1a; position: sticky; top:0; z-index:10; }
+    .controls { display:flex; gap:12px; flex-wrap: wrap; align-items:center; }
+    .controls input[type="file"] { color:#ccc; }
+    .controls label { display:flex; gap:6px; align-items:center; }
+    .board { display:flex; justify-content:center; align-items:center; padding:16px; }
+    canvas { max-width: min(100vw, 1000px); height: auto; background:#000; border-radius:6px; box-shadow:0 0 24px rgba(0,0,0,0.4); }
+    #downloadLink { color:#6cf; }
+    .hint { padding: 8px 16px; color:#aaa; font-size: 14px; }
+  </style>
+  <script defer src="./fire.js"></script>
+  </head>
+<body>
+  <header>
+    <div class="controls">
+      <input id="fileInput" type="file" accept="image/*" />
+      <button id="startBtn">开始动画</button>
+      <button id="recordBtn">录制视频</button>
+      <button id="stopBtn" disabled>停止录制</button>
+      <label>增长速度 <input id="growth" type="range" min="0" max="100" value="50"/></label>
+      <label>火焰强度 <input id="intensity" type="range" min="0" max="100" value="70"/></label>
+      <a id="downloadLink" href="#" style="display:none" download="fire.webm">下载视频</a>
+    </div>
+  </header>
+  <div class="board">
+    <canvas id="stage" width="900" height="600"></canvas>
+  </div>
+  <div class="hint">提示：选择你的火焰照片后点击“开始动画”。录制会生成一个 WebM 视频文件，火焰会随时间逐渐变大。</div>
+</body>
+</html>

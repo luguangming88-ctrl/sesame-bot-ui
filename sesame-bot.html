@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>芝麻交易所策略机器人</title>
+  <link rel="stylesheet" href="sesame-bot.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>芝麻交易所策略机器人</h1>
+    <div class="status">
+      <span id="conn-status" class="badge">未连接</span>
+      <button id="start-btn" class="primary">启动</button>
+      <button id="stop-btn" class="danger" disabled>停止</button>
+      <label class="switch"><input id="paper-toggle" type="checkbox" checked /><span>模拟交易</span></label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <h2>连接设置</h2>
+        <label>API Key<input id="api-key" type="text" placeholder="输入 API Key" /></label>
+        <label>API Secret<input id="api-secret" type="password" placeholder="输入 API Secret" /></label>
+        <label>Passphrase<input id="api-pass" type="text" placeholder="可选" /></label>
+        <label>Base URL<input id="api-url" type="text" placeholder="https://api.sesame.exchange" /></label>
+        <button id="connect-btn" class="secondary">连接芝麻交易所</button>
+      </section>
+
+      <section class="card">
+        <h2>交易参数</h2>
+        <label>交易对<select id="symbol">
+          <option>BTC/USDT</option>
+          <option>ETH/USDT</option>
+          <option>SOL/USDT</option>
+        </select></label>
+        <label>时间周期<select id="timeframe">
+          <option>1m</option>
+          <option selected>5m</option>
+          <option>15m</option>
+          <option>1h</option>
+        </select></label>
+        <label>仓位大小（USDT）<input id="size" type="number" value="100" /></label>
+        <label>杠杆<select id="leverage"><option>1x</option><option>3x</option><option selected>5x</option><option>10x</option></select></label>
+        <label>止损（%）<input id="stop" type="number" value="2" /></label>
+        <label>止盈（%）<input id="take" type="number" value="4" /></label>
+      </section>
+
+      <section class="card">
+        <h2>策略</h2>
+        <label>选择策略<select id="strategy">
+          <option value="ma">双均线穿越</option>
+          <option value="rsi" selected>RSI 反转</option>
+          <option value="break">突破回测</option>
+        </select></label>
+        <div id="strategy-params"></div>
+      </section>
+    </aside>
+
+    <section class="content">
+      <nav class="tabs">
+        <button class="tab active" data-tab="dashboard">概览</button>
+        <button class="tab" data-tab="positions">持仓</button>
+        <button class="tab" data-tab="orders">订单</button>
+        <button class="tab" data-tab="logs">日志</button>
+      </nav>
+
+      <div id="dashboard" class="panel active">
+        <div class="grid">
+          <div class="card">
+            <h3>资金曲线</h3>
+            <canvas id="equity-chart" height="160"></canvas>
+          </div>
+          <div class="card">
+            <h3>最近成交</h3>
+            <table id="trades" class="table">
+              <thead><tr><th>时间</th><th>方向</th><th>价格</th><th>数量</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="positions" class="panel">
+        <div class="card">
+          <table class="table" id="pos-table">
+            <thead><tr><th>交易对</th><th>方向</th><th>数量</th><th>均价</th><th>未实现盈亏</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="orders" class="panel">
+        <div class="card">
+          <table class="table" id="ord-table">
+            <thead><tr><th>时间</th><th>类型</th><th>方向</th><th>价格</th><th>状态</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="logs" class="panel">
+        <div class="card">
+          <pre id="log" class="log"></pre>
+          <button id="clear-log" class="secondary">清空日志</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">仅前端原型（Paper 模式），后端对接芝麻交易所 API 以后可无缝接入。</footer>
+
+  <script src="sesame-bot.js"></script>
+</body>
+</html>

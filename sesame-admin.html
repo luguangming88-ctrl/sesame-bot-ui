@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>策略管理系统 · 芝麻交易所 API 授权</title>
+  <link rel="stylesheet" href="sesame-admin.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">策略管理系统</div>
+    <div class="user">用户：demo@example.com</div>
+  </header>
+
+  <nav class="nav">
+    <button class="nav-btn active" data-tab="accounts">账户管理</button>
+    <button class="nav-btn" data-tab="strategies">策略管理</button>
+    <input class="search" placeholder="搜索账户/API" />
+  </nav>
+
+  <main class="container">
+    <!-- 当前查看账户卡片 -->
+    <section class="card">
+      <div class="card-title">当前查看账号</div>
+      <div class="account-head">
+        <div class="name">luheng02 <span class="badge">子账号</span></div>
+        <div class="meta">
+          <span class="tag">4 个持仓</span>
+          <button class="small">查看API和策略</button>
+        </div>
+        <div class="status">
+          <button class="small">详细</button>
+          <span class="dot ok"></span> 已连接
+        </div>
+      </div>
+      <div class="grid">
+        <div>
+          <div class="label">API Key</div>
+          <div class="mono">570a7887…eb10</div>
+        </div>
+        <div>
+          <div class="label">创建时间</div>
+          <div>2025/11/16 11:30:44</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 芝麻交易所 API 授权列表 -->
+    <section class="card">
+      <div class="card-title">芝麻交易所 API 授权</div>
+      <div class="toolbar">
+        <button id="btn-test" class="ghost">测试连接</button>
+        <button id="btn-refresh" class="ghost">刷新</button>
+        <button id="btn-add" class="primary">＋ 添加 API</button>
+      </div>
+
+      <div id="add-form" class="add-form hidden">
+        <div class="form-row">
+          <label>账户类型
+            <select id="f-type"><option>主账号</option><option>子账号</option></select>
+          </label>
+          <label>账户名称<input id="f-name" placeholder="例如：lusheng02" /></label>
+          <label>API Key<input id="f-key" /></label>
+          <label>API Secret<input id="f-secret" /></label>
+          <label>Passphrase<input id="f-pass" /></label>
+          <button id="f-save" class="primary">保存</button>
+          <button id="f-cancel" class="ghost">取消</button>
+        </div>
+      </div>
+
+      <table class="table" id="api-table">
+        <thead>
+          <tr>
+            <th>账户类型</th>
+            <th>账户名称</th>
+            <th>API Key</th>
+            <th>API Secret</th>
+            <th>Passphrase</th>
+            <th>交易模式</th>
+            <th>状态</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="sesame-admin.js"></script>
+</body>
+</html>
